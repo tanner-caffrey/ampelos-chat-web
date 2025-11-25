@@ -1,0 +1,189 @@
+/* Sacred.computer inspired design system */
+/* Based on https://github.com/internet-development/www-sacred */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Sacred.computer color palette - Dark theme */
+  --black-100: #000000;
+  --white: #ffffff;
+
+  /* Grays */
+  --gray-10: #1a1a1a;
+  --gray-20: #333333;
+  --gray-30: #4d4d4d;
+  --gray-40: #666666;
+  --gray-50: #808080;
+  --gray-60: #999999;
+  --gray-70: #b3b3b3;
+  --gray-80: #cccccc;
+  --gray-90: #e6e6e6;
+  --gray-100: #f2f2f2;
+
+  /* Accent colors */
+  --neon-green: #39ff44;
+  --neon-green-50: #39ff4480;
+  --daybreak-10: #ffb380;
+  --blue: #0047ff;
+  --red: #ff0000;
+  --yellow: #ffea78;
+  --purple: #8000ff;
+
+  /* Theme colors - Dark */
+  --bg-primary: var(--black-100);
+  --bg-secondary: var(--gray-10);
+  --bg-tertiary: var(--gray-20);
+  --bg-hover: var(--gray-30);
+
+  --border-color: var(--gray-20);
+  --border-hover: var(--gray-30);
+  --border-focus: var(--neon-green);
+
+  --text-primary: var(--white);
+  --text-secondary: var(--gray-70);
+  --text-tertiary: var(--gray-50);
+
+  --accent-primary: var(--neon-green);
+  --accent-hover: var(--neon-green-50);
+  --accent-bg: var(--gray-10);
+
+  --success: var(--neon-green);
+  --warning: var(--yellow);
+  --error: var(--red);
+
+  /* Typography - Sacred.computer style */
+  --font-mono: 'Consolas', 'monaco', monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'helvetica neue', 'helvetica', sans-serif;
+
+  /* Spacing - character-based like sacred.computer */
+  --spacing-unit: 1ch;
+  --line-height: 1.25rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: var(--line-height);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Scrollbar styling - minimal like sacred.computer */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-30);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-40);
+}
+
+/* Selection - neon green accent */
+::selection {
+  background: var(--neon-green-50);
+  color: var(--black-100);
+}
+
+/* Links - sacred.computer style */
+a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--gray-40);
+  transition: text-decoration-color 0.2s ease;
+}
+
+a:hover,
+a:focus {
+  text-decoration-color: var(--neon-green);
+}
+
+/* Buttons */
+button {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+button:focus-visible {
+  outline: 1px solid var(--neon-green);
+  outline-offset: 2px;
+}
+
+/* Inputs - terminal-like */
+input,
+textarea {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  outline: none;
+  padding: 0.5rem;
+  transition: border-color 0.2s ease;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--border-focus);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* Code blocks - monospace everything */
+code,
+pre {
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+pre {
+  background: var(--bg-secondary);
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  overflow-x: auto;
+}
+
+/* Monospace for specific elements */
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* Focus states */
+*:focus-visible {
+  outline: 1px solid var(--neon-green);
+  outline-offset: 2px;
+}
